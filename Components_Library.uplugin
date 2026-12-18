@@ -1,0 +1,24 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "1.0",
+	"FriendlyName": "Components_Library",
+	"Description": "C++ library for essential actor components",
+	"Category": "Actor Components",
+	"CreatedBy": "ADI Studios",
+	"CreatedByURL": "",
+	"DocsURL": "",
+	"MarketplaceURL": "",
+	"SupportURL": "",
+	"CanContainContent": true,
+	"IsBetaVersion": false,
+	"IsExperimentalVersion": false,
+	"Installed": false,
+	"Modules": [
+		{
+			"Name": "Components_Library",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		}
+	]
+}
