@@ -18,3 +18,27 @@ A collection of reusable Unreal Engine components. Each component has its own se
 The `OnDamaged`, `OnDeath`, and `OnHealed` multicast delegates are exposed as Blueprint-assignable events, so Blueprint logic can respond to health changes without being placed inside the component.
 
 ### Additional components
+
+## Communication & Support
+
+### Releases
+
+Download packaged plugin builds from the [GitHub Releases page](https://github.com/AD1G4MR/Components_Library/releases). The latest release includes a prebuilt Unreal Engine 5.8 Windows x64 package and its source. Read the release notes for installation steps and compatibility details.
+
+### Discussions
+
+Use [GitHub Discussions](https://github.com/AD1G4MR/Components_Library/discussions) for community conversation:
+
+- **Announcements:** Maintainer posts for upcoming releases, release updates, and project news. Community members can comment.
+- **Bug Reports & Fixes:** Discuss bugs, workarounds, and fixes. For a reproducible bug that needs to be tracked, open an [Issue](https://github.com/AD1G4MR/Components_Library/issues).
+- **Ideas:** Suggest components, features, or improvements.
+- **Q&A:** Ask questions and share answers about using the components.
+- **General:** Other project conversation.
+
+### Issues
+
+Use [Issues](https://github.com/AD1G4MR/Components_Library/issues) to report reproducible problems or track specific work. Include the Unreal Engine version, steps to reproduce, expected behavior, and any relevant logs or screenshots.
+
+### Contributing changes
+
+The repository is public, but only the owner and collaborators explicitly granted write access can push commits. Anyone can suggest a change by forking the repository and opening a pull request against `main`. Use a topic branch for changes so they can be reviewed before merging.
