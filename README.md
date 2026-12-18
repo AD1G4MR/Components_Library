@@ -41,4 +41,6 @@ Use [Issues](https://github.com/AD1G4MR/Components_Library/issues) to report rep
 
 ### Contributing changes
 
-The repository is public, but only the owner and collaborators explicitly granted write access can push commits. Anyone can suggest a change by forking the repository and opening a pull request against `main`. Use a topic branch for changes so they can be reviewed before merging.
+Only the repository owner and people explicitly granted collaborator write access can push commits. At present, no collaborators are invited, so only the owner has direct repository access. The owner can manage trusted contributors in [repository access settings](https://github.com/AD1G4MR/Components_Library/settings/access).
+
+The `main` branch is protected by the active **Protect main** ruleset. Changes must be submitted through a pull request; force pushes are blocked and branch deletion is restricted. Repository admins can bypass the pull request requirement. Collaborators with write access can push to topic branches; people without write access can fork the repository and open a pull request against `main`.
