@@ -2,6 +2,8 @@
 
 
 #include "AC_Health_System.h"
+#include "Engine/Engine.h"
+#include "GameFramework/Actor.h"
 
 
 // Sets default values for this component's properties
