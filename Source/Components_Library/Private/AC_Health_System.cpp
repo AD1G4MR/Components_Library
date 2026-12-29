@@ -140,6 +140,8 @@ void UAC_Health_System::BeginPlay()
 
 	// ...
 	
+	CurrentHealth = MaxHealth;
+	
 }
 
 
