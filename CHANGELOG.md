@@ -2,7 +2,7 @@
 
 Notable changes to the Components Library are documented here.
 
-## [Unreleased] / v1.1.0 preparation
+## [1.1.0] - 2026-12-30
 
 ### Added
 - **AC Currency System (`UAC_Currency_System`):** New reusable Actor Component for actor-owned currency or score balances.
@@ -16,4 +16,3 @@ Notable changes to the Components Library are documented here.
 
 ### Notes
 - `OnCurrencyTaken` is broadcast whenever `TakeCurrency` is called, including when the balance is insufficient. Use the function's `CanTakeCurrency` output to determine whether the deduction succeeded.
-- A packaged Unreal Engine 5.8 Windows x64 build and release asset are pending maintainer upload.
