@@ -1,9 +1,9 @@
 {
 	"FileVersion": 3,
-	"Version": 1,
-	"VersionName": "1.0",
+	"Version": 2,
+	"VersionName": "1.1.0",
 	"FriendlyName": "Components_Library",
-	"Description": "C++ library for essential actor components",
+	"Description": "Reusable C++ actor components for health, currency, and other gameplay systems",
 	"Category": "Actor Components",
 	"CreatedBy": "ADI Studios",
 	"CreatedByURL": "https://github.com/AD1G4MR/Components_Library.git",
