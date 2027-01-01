@@ -109,6 +109,27 @@ For a simple currency setup:
 - If the module is not visible or fails to compile, verify the plugin folder structure, engine version, enabled plugin state, and build output. Ensure the C++ toolchain required by your Unreal Engine installation is installed.
 - If you change the plugin source, rebuild it for the target engine version before distributing a precompiled package.
 
-## 8. Support
+## 8. Example project
+
+A separate Unreal Engine 5.8 example project is available from the [Components Library Example Project release](https://github.com/AD1G4MR/Components_Library/releases/tag/example_project).
+
+The project demonstrates:
+- Adding and using the AC Health System Actor Component.
+- Handling damage, healing, health resets, and health-related Blueprint events.
+- Adding and using the AC Currency System Actor Component.
+- Adding and taking currency, checking balances, using the optional currency cap, and responding to currency Blueprint events.
+
+### Download and open the example
+
+1. Open the [example project release](https://github.com/AD1G4MR/Components_Library/releases/tag/example_project).
+2. Download the `Component_Library.zip` asset and extract it.
+3. Ensure the Components Library plugin is installed in the project as described in **Installation** above.
+4. Open the example project with Unreal Engine 5.8.
+5. Allow Unreal Engine to compile any required C++ modules if prompted.
+6. Explore the included Blueprints and project setup.
+
+The example project is a learning reference; it does not replace the separately distributed plugin. Keep the plugin installed and enabled when opening the example project.
+
+## 9. Support
 
 Report reproducible issues at https://github.com/AD1G4MR/Components_Library/issues. Include the Unreal Engine version, steps to reproduce, expected and actual results, and relevant build logs.
