@@ -2,19 +2,6 @@
 
 A growing collection of reusable Unreal Engine Actor Components, built in C++ and exposed to Blueprint where practical. The aim is to provide focused, reusable systems that can be added to actors without rebuilding the same gameplay logic for every project. A separate [example project release](${exampleLink}) demonstrates how to integrate the components into an Unreal Engine 5.8 project.
 
-## Fab Technical Information
-
-- **Features:** Reusable C++ Actor Components for health and currency/score tracking. Includes Blueprint-callable functions, Blueprint-assignable events, configurable health/currency values, optional currency cap, and optional on-screen debug messages.
-- **Code Modules:** `Components_Library` — Runtime.
-- **Number of Blueprints:** 0 included.
-- **Number of C++ Classes:** 3 (two Actor Component classes and one module interface class).
-- **Network Replicated:** No. Component state and transactions are local and are not automatically replicated.
-- **Supported Development Platforms:** Windows: Yes (Win64). macOS: No.
-- **Supported Target Build Platforms:** Windows 64-bit (Win64).
-- **Documentation:** [Getting Started Guide](Docs/Getting_Started.md).
-- **Example Project:** [Download the separate Unreal Engine 5.8 example project](https://github.com/AD1G4MR/Components_Library/releases/tag/example_project). The example project demonstrates both Actor Components through Blueprint integration. The plugin is distributed separately; install the Components Library plugin before opening the example project.
-- **Important / Additional Notes:** Requires Unreal Engine 5.8 and a compatible Windows C++ toolchain. Uses Unreal Engine built-in modules only (Core, CoreUObject, Engine); no third-party dependencies. Does not include UI, save-game persistence, or multiplayer replication. Configure and compile the plugin for the target engine version.
-
 ## Components
 
 ### AC Health System
@@ -75,3 +62,16 @@ Use [Issues](https://github.com/AD1G4MR/Components_Library/issues) to report rep
 ### Contributing changes
 
 Only the repository owner and people explicitly granted collaborator write access can push commits. The `main` branch is protected by the active **Protect main** ruleset. Changes should be submitted through a pull request; force pushes are blocked and branch deletion is restricted. Repository admins can bypass the pull request requirement. Collaborators with write access can push to topic branches; people without write access can fork the repository and open a pull request against `main`.
+
+## Fab Technical Information
+
+- **Features:** Reusable C++ Actor Components for health and currency/score tracking. Includes Blueprint-callable functions, Blueprint-assignable events, configurable health/currency values, optional currency cap, and optional on-screen debug messages.
+- **Code Modules:** `Components_Library` — Runtime.
+- **Number of Blueprints:** 0 included.
+- **Number of C++ Classes:** 3 (two Actor Component classes and one module interface class).
+- **Network Replicated:** No. Component state and transactions are local and are not automatically replicated.
+- **Supported Development Platforms:** Windows: Yes (Win64). macOS: No.
+- **Supported Target Build Platforms:** Windows 64-bit (Win64).
+- **Documentation:** [Getting Started Guide](Docs/Getting_Started.md).
+- **Example Project:** [Download the separate Unreal Engine 5.8 example project](https://github.com/AD1G4MR/Components_Library/releases/tag/example_project). The example project demonstrates both Actor Components through Blueprint integration. The plugin is distributed separately; install the Components Library plugin before opening the example project.
+- **Important / Additional Notes:** Requires Unreal Engine 5.8 and a compatible Windows C++ toolchain. Uses Unreal Engine built-in modules only (Core, CoreUObject, Engine); no third-party dependencies. Does not include UI, save-game persistence, or multiplayer replication. Configure and compile the plugin for the target engine version.
