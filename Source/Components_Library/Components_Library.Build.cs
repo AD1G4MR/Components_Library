@@ -12,6 +12,7 @@ public class Components_Library : ModuleRules
 			new string[]
 			{
 				"Core"
+				// ... add other public dependencies that you statically link with here ...
 			}
 		);
 
@@ -20,6 +21,7 @@ public class Components_Library : ModuleRules
 			{
 				"CoreUObject",
 				"Engine"
+				// ... add private dependencies that you statically link with here ...
 			}
 		);
 	}
