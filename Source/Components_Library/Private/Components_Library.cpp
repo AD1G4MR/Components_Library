@@ -6,10 +6,12 @@
 
 void FComponents_LibraryModule::StartupModule()
 {
+	// This code executes after the module is loaded into memory.
 }
 
 void FComponents_LibraryModule::ShutdownModule()
 {
+	// This function is called before the module is unloaded.
 }
 
 #undef LOCTEXT_NAMESPACE
