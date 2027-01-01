@@ -6,6 +6,7 @@
 #include "Components/ActorComponent.h"
 #include "AC_Health_System.generated.h"
 
+// Delegates used to notify Blueprint listeners about health changes.
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnDamaged, float, Damage_Taken, const AActor*, Damaged_By);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnDeath, const AActor*, Killed_By);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnHealed, float, Healed_Amount, float, New_Current_Health);
@@ -16,14 +17,18 @@ class COMPONENTS_LIBRARY_API UAC_Health_System : public UActorComponent
 	GENERATED_BODY()
 
 public:
+	// Sets default values for this component's properties.
 	UAC_Health_System();
 
+	// Health variables
 	UPROPERTY(BlueprintReadOnly, EditAnywhere, Category="Health")
 	float MaxHealth = 100.0f;
 
+	// Debug settings
 	UPROPERTY(BlueprintReadOnly, EditAnywhere, Category="Health|Debug")
 	bool Enable_Debug_Messages = false;
 
+	// Dispatchers
 	UPROPERTY(BlueprintAssignable, Category="Health|Events")
 	FOnDamaged OnDamaged;
 
@@ -33,6 +38,7 @@ public:
 	UPROPERTY(BlueprintAssignable, Category="Health|Events")
 	FOnHealed OnHealed;
 
+	// Functions
 	UFUNCTION(BlueprintCallable, Category="Health|Functions")
 	void TakeHealth(float DamageTaken, const AActor* Damaged_By);
 
@@ -47,6 +53,7 @@ public:
 
 	void PrintDebugMessage(const FString& Message) const;
 
+	// Debug display settings
 	UPROPERTY(BlueprintReadOnly, EditAnywhere, Category="Health|Debug")
 	FColor Debug_Color = FColor::Green;
 
@@ -54,6 +61,9 @@ public:
 	float Message_Duration = 5.0f;
 
 protected:
+	// Called when the game starts.
 	virtual void BeginPlay() override;
+
+	// Stores the runtime health value.
 	float CurrentHealth = MaxHealth;
 };
