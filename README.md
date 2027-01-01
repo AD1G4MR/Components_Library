@@ -36,12 +36,12 @@ The `OnDamaged`, `OnDeath`, and `OnHealed` multicast delegates are Blueprint-ass
 
 - **Starting balance:** Set `Starting_Currency`; the component applies this value when `BeginPlay` runs.
 - **Add currency:** `AddCurrency` increases the current balance. If the currency cap is enabled, the balance is clamped to `Max_Currency`.
-- **Take currency:** `TakeCurrency` attempts to subtract the requested amount and provides a `CanTakeCurrency` boolean output indicating whether the balance was sufficient.
+- **Take currency:** `TakeCurrency` attempts to subtract a positive amount and provides a `CanTakeCurrency` boolean output indicating whether the transaction succeeded. Failed or invalid transactions leave the balance unchanged.
 - **Check affordability:** `CheckCanTakeCurrency` checks whether the current balance can cover a requested amount without changing the balance.
 - **Read balance:** `GetCurrentCurrency` returns the current balance and is available as a Blueprint-pure function.
 - **Currency settings:** Configure the starting amount, optional maximum balance, and a currency symbol for use by your own UI.
-- **Blueprint events:** `OnCurrencyAdded` and `OnCurrencyTaken` are Blueprint-assignable multicast delegates. They provide the requested transaction amount and the resulting current balance. Check the `CanTakeCurrency` output when handling a take attempt, as `OnCurrencyTaken` is broadcast for the call even when the balance is insufficient.
-- **Debug messages:** Optional on-screen messages can report additions, take attempts, the current balance, and when the cap is reached. Configure the debug colour and message duration.
+- **Blueprint events:** `OnCurrencyAdded` and `OnCurrencyTaken` are Blueprint-assignable multicast delegates. They provide the actual amount added or taken and the resulting current balance. `OnCurrencyAdded` only broadcasts when the balance increases; `OnCurrencyTaken` only broadcasts when the transaction succeeds. Check the `CanTakeCurrency` output when handling a take attempt.
+- **Debug messages:** Optional on-screen messages can report successful additions and take attempts, the current balance, and when the cap prevents an increase. Configure the debug colour and message duration.
 
 The component is designed for actor-owned balances such as player currency, pickups, shop systems, or score tracking. It does not provide a currency UI; use the exposed values and events to drive your own interface.
 
