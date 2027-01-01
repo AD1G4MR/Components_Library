@@ -2,14 +2,15 @@
 	"FileVersion": 3,
 	"Version": 2,
 	"VersionName": "1.1.0",
-	"FriendlyName": "Components_Library",
-	"Description": "Reusable C++ actor components for health, currency, and other gameplay systems",
-	"Category": "Actor Components",
+	"EngineVersion": "5.8.0",
+	"FriendlyName": "Components Library",
+	"Description": "Reusable C++ Actor Components for health and currency gameplay systems.",
+	"Category": "Gameplay",
 	"CreatedBy": "ADI Studios",
-	"CreatedByURL": "https://github.com/AD1G4MR/Components_Library.git",
-	"DocsURL": "https://github.com/AD1G4MR/Components_Library.git",
+	"CreatedByURL": "https://github.com/AD1G4MR",
+	"DocsURL": "https://github.com/AD1G4MR/Components_Library/blob/main/Docs/Getting_Started.md",
 	"MarketplaceURL": "",
-	"SupportURL": "https://github.com/AD1G4MR/Components_Library.git",
+	"SupportURL": "https://github.com/AD1G4MR/Components_Library/issues",
 	"CanContainContent": true,
 	"IsBetaVersion": false,
 	"IsExperimentalVersion": false,
@@ -18,7 +19,10 @@
 		{
 			"Name": "Components_Library",
 			"Type": "Runtime",
-			"LoadingPhase": "Default"
+			"LoadingPhase": "Default",
+			"PlatformAllowList": [
+				"Win64"
+			]
 		}
 	]
 }
