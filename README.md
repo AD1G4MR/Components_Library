@@ -1,6 +1,6 @@
 # Components Library
 
-A growing collection of reusable Unreal Engine Actor Components, built in C++ and exposed to Blueprint where practical. The aim is to provide focused, reusable systems that can be added to actors without rebuilding the same gameplay logic for every project.
+A growing collection of reusable Unreal Engine Actor Components, built in C++ and exposed to Blueprint where practical. The aim is to provide focused, reusable systems that can be added to actors without rebuilding the same gameplay logic for every project. A separate [example project release](${exampleLink}) demonstrates how to integrate the components into an Unreal Engine 5.8 project.
 
 ## Fab Technical Information
 
@@ -12,7 +12,7 @@ A growing collection of reusable Unreal Engine Actor Components, built in C++ an
 - **Supported Development Platforms:** Windows: Yes (Win64). macOS: No.
 - **Supported Target Build Platforms:** Windows 64-bit (Win64).
 - **Documentation:** [Getting Started Guide](Docs/Getting_Started.md).
-- **Example Project:** A separate downloadable example project still needs to be prepared and linked in the Fab listing. It must depend on this plugin without including or redistributing the plugin itself.
+- **Example Project:** [Download the separate Unreal Engine 5.8 example project](https://github.com/AD1G4MR/Components_Library/releases/tag/example_project). The example project demonstrates both Actor Components through Blueprint integration. The plugin is distributed separately; install the Components Library plugin before opening the example project.
 - **Important / Additional Notes:** Requires Unreal Engine 5.8 and a compatible Windows C++ toolchain. Uses Unreal Engine built-in modules only (Core, CoreUObject, Engine); no third-party dependencies. Does not include UI, save-game persistence, or multiplayer replication. Configure and compile the plugin for the target engine version.
 
 ## Components
