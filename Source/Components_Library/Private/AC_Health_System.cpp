@@ -1,156 +1,78 @@
-﻿// Copyright ADI Studios, all rights reserved
-
+// Copyright ADI Studios 2027 All Rights Reserved.
 
 #include "AC_Health_System.h"
 #include "Engine/Engine.h"
 #include "GameFramework/Actor.h"
 
-
-// Sets default values for this component's properties
 UAC_Health_System::UAC_Health_System()
 {
-	// Set this component to be initialized when the game starts, and to be ticked every frame.  You can turn these features
-	// off to improve performance if you don't need them.
-	
 	PrimaryComponentTick.bCanEverTick = false;
-
-	// ...
 }
 
-
-void UAC_Health_System::TakeHealth(float const DamageTaken, const AActor* Damaged_by)
+void UAC_Health_System::TakeHealth(float DamageTaken, const AActor* Damaged_By)
 {
-	//Take health
-	CurrentHealth = CurrentHealth - DamageTaken;
-	
-	//Check if dead
+	if (DamageTaken <= 0.0f || IsDead())
+	{
+		return;
+	}
+
+	CurrentHealth = FMath::Max(0.0f, CurrentHealth - DamageTaken);
+
 	if (IsDead())
 	{
-		// Make sure health is 0
-		CurrentHealth = 0;
-		
-		// Broadcast death event
-		OnDeath.Broadcast(Damaged_by);
-		
-		// Debug message
-		const FString DamagerName = IsValid(Damaged_by)
-			? Damaged_by->GetName()
-			:TEXT("Unknown");
-
-		PrintDebugMessage(
-			FString::Printf(TEXT("Killed by By: %s"), *DamagerName)
-		);
-		
+		OnDeath.Broadcast(Damaged_By);
+		const FString DamagerName = IsValid(Damaged_By) ? Damaged_By->GetName() : TEXT("Unknown");
+		PrintDebugMessage(FString::Printf(TEXT("Killed by: %s"), *DamagerName));
+		return;
 	}
-	else
-	{
-		// Broadcast damaged params
-		OnDamaged.Broadcast(DamageTaken, Damaged_by);
-		
-		// Debug messages
-		PrintDebugMessage(
-			FString::Printf(TEXT("Health Taken: %f"), DamageTaken)
-		);
-		
-		const FString DamagerName = IsValid(Damaged_by)
-			? Damaged_by->GetName()
-			:TEXT("Unknown");
 
-		PrintDebugMessage(
-			FString::Printf(TEXT("Damaged By: %s"), *DamagerName)
-		);
-	
-		PrintDebugMessage(
-			TEXT("Current Health: ") + FString::SanitizeFloat(CurrentHealth)
-		);
-		
-	}
+	OnDamaged.Broadcast(DamageTaken, Damaged_By);
+	PrintDebugMessage(FString::Printf(TEXT("Health Taken: %s"), *FString::SanitizeFloat(DamageTaken)));
+	const FString DamagerName = IsValid(Damaged_By) ? Damaged_By->GetName() : TEXT("Unknown");
+	PrintDebugMessage(FString::Printf(TEXT("Damaged By: %s"), *DamagerName));
+	PrintDebugMessage(TEXT("Current Health: ") + FString::SanitizeFloat(CurrentHealth));
 }
 
 bool UAC_Health_System::IsDead() const
 {
-	
-	// Return
-	return CurrentHealth <= 0;
-	
+	return CurrentHealth <= 0.0f;
 }
 
-void UAC_Health_System::AddHealth(float const HealthToAdd)
+void UAC_Health_System::AddHealth(float HealthToAdd)
 {
-	// Add health
-	CurrentHealth = CurrentHealth + HealthToAdd;
-	
-	//Check if limit exceeds
-	if (CurrentHealth >= MaxHealth)
+	if (HealthToAdd <= 0.0f || IsDead())
 	{
-		// Reset health
-		CurrentHealth = MaxHealth;
-		
+		return;
 	}
-	
-	//Broadcast healed event
-	OnHealed.Broadcast(HealthToAdd, CurrentHealth);
-	
-	// Debug messages
-	PrintDebugMessage(
-		FString::Printf(TEXT("Health Added: %f"), HealthToAdd)
-		
-	);
-	
-	PrintDebugMessage(
-		FString::Printf(TEXT("Current Health %f"), CurrentHealth)
-		
-	);
-	
+
+	const float PreviousHealth = CurrentHealth;
+	CurrentHealth = FMath::Min(MaxHealth, CurrentHealth + HealthToAdd);
+	const float ActualHealthAdded = CurrentHealth - PreviousHealth;
+
+	if (ActualHealthAdded > 0.0f)
+	{
+		OnHealed.Broadcast(ActualHealthAdded, CurrentHealth);
+		PrintDebugMessage(FString::Printf(TEXT("Health Added: %s"), *FString::SanitizeFloat(ActualHealthAdded)));
+		PrintDebugMessage(FString::Printf(TEXT("Current Health: %s"), *FString::SanitizeFloat(CurrentHealth)));
+	}
 }
 
 void UAC_Health_System::ResetHealth()
 {
-	// Set current to max
-	CurrentHealth = MaxHealth;
-	
-	PrintDebugMessage(
-		FString::Printf(TEXT("Player respawned, new health at: %f"), CurrentHealth)
-		
-	);
-	
+	CurrentHealth = FMath::Max(0.0f, MaxHealth);
+	PrintDebugMessage(FString::Printf(TEXT("Health reset to: %s"), *FString::SanitizeFloat(CurrentHealth)));
 }
 
-void UAC_Health_System::PrintDebugMessage(
-	const FString& Message
-	) const
+void UAC_Health_System::PrintDebugMessage(const FString& Message) const
 {
 	if (GEngine && Enable_Debug_Messages)
 	{
-		GEngine->AddOnScreenDebugMessage(
-			-1,
-			Message_Duration,
-			Debug_Color,
-			Message
-		);
+		GEngine->AddOnScreenDebugMessage(-1, Message_Duration, Debug_Color, Message);
 	}
-	
 }
 
-// Called when the game starts
 void UAC_Health_System::BeginPlay()
 {
-	
 	Super::BeginPlay();
-
-	// ...
-	
-	CurrentHealth = MaxHealth;
-	
+	CurrentHealth = FMath::Max(0.0f, MaxHealth);
 }
-
-
-// Called every frame
-void UAC_Health_System::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
-{
-	
-	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
-
-	// ...
-}
-
